@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052330-F5A3-BaekJoNhaSpectralMaximalCoherenceMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A=(A_x)_{x=1}^n$ be a positive operator-valued measure (POVM) on $\\mathbb C^d$ with $n>2$ outcomes. For a second POVM $B$ on the same space with the same outcomes, define\n$$\nD_\\infty(A,B)=\\frac12\\sum_{x=1}^n\\|A_x-B_x\\|_{\\mathrm{op}},\n\\qquad\nC_{D_\\infty}^{\\max}(A)=\\sup_{U\\in\\mathrm U(d)}\\ \\inf_{B\\in\\mathcal I_{d,n}}\nD_\\infty\\bigl((U^\\dagger A_xU)_{x=1}^n,B\\bigr).\n$$\nHere $\\mathcal I_{d,n}$ is the set of POVMs with $n$ outcomes whose effects are all diagonal in the fixed coordinate basis, and $\\|\\cdot\\|_{\\mathrm{op}}$ is the operator norm induced by the Euclidean vector norm.\n\nFor any completely positive unital map $\\Phi:M_d(\\mathbb C)\\to M_e(\\mathbb C)$, any $\\alpha\\in[0,1]$, and any probability vector $q=(q_x)_{x=1}^n$, define the fuzzified POVM by\n$$\nF(A)_x=\\alpha\\Phi(A_x)+(1-\\alpha)q_x I_e.\n$$\nDoes every such operation satisfy\n$$\nC_{D_\\infty}^{\\max}(F(A))\\le C_{D_\\infty}^{\\max}(A)?\n$$\nThe output dimension $e$ may differ from $d$, and the optimized coherence of $F(A)$ is computed with $\\mathcal I_{e,n}$ and $\\mathrm U(e)$.",
+          "title": "Baek–Jo–Nha question on monotonicity of spectral-distance maximal coherence",
+          "value": "The inequality tests whether maximal spectral-distance coherence is a sharpness monotone under all allowed measurement preprocessing and trivial mixing, including preprocessing between spaces of different dimensions."
+        },
+        "zh": {
+          "statement": "设 $A=(A_x)_{x=1}^n$ 是 $\\mathbb C^d$ 上有 $n>2$ 个结果的正算符值测度（POVM）。对同一空间上具有相同结果的另一 POVM $B$，定义\n$$\nD_\\infty(A,B)=\\frac12\\sum_{x=1}^n\\|A_x-B_x\\|_{\\mathrm{op}},\n\\qquad\nC_{D_\\infty}^{\\max}(A)=\\sup_{U\\in\\mathrm U(d)}\\ \\inf_{B\\in\\mathcal I_{d,n}}\nD_\\infty\\bigl((U^\\dagger A_xU)_{x=1}^n,B\\bigr).\n$$\n其中 $\\mathcal I_{d,n}$ 是所有 $n$ 结果且每个效应均在固定坐标基下为对角矩阵的 POVM，$\\|\\cdot\\|_{\\mathrm{op}}$ 是由欧几里得向量范数诱导的算符范数。\n\n任取完全正保幺映射 $\\Phi:M_d(\\mathbb C)\\to M_e(\\mathbb C)$、$\\alpha\\in[0,1]$ 以及概率向量 $q=(q_x)_{x=1}^n$，定义模糊化后的 POVM\n$$\nF(A)_x=\\alpha\\Phi(A_x)+(1-\\alpha)q_x I_e.\n$$\n是否每个这样的操作都满足\n$$\nC_{D_\\infty}^{\\max}(F(A))\\le C_{D_\\infty}^{\\max}(A)?\n$$\n输出维度 $e$ 可以不同于 $d$。计算 $F(A)$ 的最大相干性时，使用 $\\mathcal I_{e,n}$ 与 $\\mathrm U(e)$。",
+          "title": "Baek、Jo 与 Nha 关于测量最大相干性单调性的问题（谱范数距离）",
+          "value": "这条不等式检验以谱范数距离定义的最大相干性，能否在允许跨维度的预处理与平凡测量混合下充当测量锐度的单调量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kyunghyun Baek",
+          "Yonggi Jo",
+          "Hyunchul Nha"
+        ],
+        "locator": "arXiv:2607.05847v1. §III.C, pp. 6–7. Table I, p. 7, marks the non-dichotomic row for arbitrary fuzzifying operations as open. The closing paragraph of §III.C asks about general CP unital maps. The registered distance is the spectral instance of Eq. (32).",
+        "path": "README.md",
+        "prior_credit": "Baek, Jo, and Nha establish the dichotomic case and give positive results for restricted channel classes in §III.C. TrureTuring refutes the spectral-distance claim for arbitrary channels at the pinned result declaration using a four-outcome tetrahedral qubit POVM and a two-dimensional identity ancilla.",
+        "revision": "2f978b0ccf5c8be4a90536957301748c46177547",
+        "sha256": "7b09de52c1a92c3ec2af7d143d71efe7f8f9a6307fa60791b9315ae4fbe73d3b"
+      },
+      "state": "preparing",
+      "target_digest": "4b1beccce5f27668d4cdd55b21244db97bbf7977eb4b8ca7a91a8c33cfd27b03"
+    }
+  }
 }
