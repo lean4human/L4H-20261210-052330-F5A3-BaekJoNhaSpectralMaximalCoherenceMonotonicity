@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=(A_x)_{x=1}^n$ be a positive operator-valued measure (POVM) on $\\mathbb C^d$ with $n>2$ outcomes. For a second POVM $B$ on the same space with the same outcomes, define",
+      "id": "input-domain",
+      "lean_fragment": "  ∀ (d e n : Nat) (A : Fin n → Matrix (Fin d) (Fin d) Complex)\n    (Phi : Matrix (Fin d) (Fin d) Complex → Matrix (Fin e) (Fin e) Complex)\n    (alpha : Real) (q : Fin n → Real),\n    2 < n → maxCoherenceIsPOVM A → maxCoherenceIsCPUnitalDual Phi →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dimensions $d,e$ are finite and positive. A POVM has positive semidefinite effects $A_x$ satisfying $\\sum_x A_x=I_d$.",
+      "id": "povm",
+      "lean_fragment": "def maxCoherenceIsPOVM {n d : Nat}\n    (A : Fin n → Matrix (Fin d) (Fin d) Complex) : Prop :=\n  (∀ x, (A x).PosSemidef) ∧ ∑ x, A x = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathcal I_{d,n}$ is the set of POVMs with $n$ outcomes whose effects are all diagonal in the fixed coordinate basis",
+      "id": "diagonal-competitors",
+      "lean_fragment": "def maxCoherenceIsIncoherent {n d : Nat}\n    (B : Fin n → Matrix (Fin d) (Fin d) Complex) : Prop :=\n  maxCoherenceIsPOVM B ∧ ∀ x, (B x).IsDiag",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_\\infty(A,B)=\\frac12\\sum_{x=1}^n\\|A_x-B_x\\|_{\\mathrm{op}},",
+      "id": "spectral-distance",
+      "lean_fragment": "noncomputable def maxCoherenceSpectralDistance {n d : Nat}\n    (A B : Fin n → Matrix (Fin d) (Fin d) Complex) : Real :=\n  (1 / 2) * ∑ x, ‖A x - B x‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\infty}^{\\max}(A)=\\sup_{U\\in\\mathrm U(d)}\\ \\inf_{B\\in\\mathcal I_{d,n}}\nD_\\infty\\bigl((U^\\dagger A_xU)_{x=1}^n,B\\bigr).",
+      "id": "fixed-basis-infimum",
+      "lean_fragment": "noncomputable def maxCoherenceFixedBasis {n d : Nat}\n    (A : Fin n → Matrix (Fin d) (Fin d) Complex) : Real :=\n  sInf {r | ∃ B, maxCoherenceIsIncoherent B ∧ r = maxCoherenceSpectralDistance A B}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_{D_\\infty}^{\\max}(A)=\\sup_{U\\in\\mathrm U(d)}\\ \\inf_{B\\in\\mathcal I_{d,n}}\nD_\\infty\\bigl((U^\\dagger A_xU)_{x=1}^n,B\\bigr).",
+      "id": "common-unitary-supremum",
+      "lean_fragment": "noncomputable def maxCoherenceOptimized {n d : Nat}\n    (A : Fin n → Matrix (Fin d) (Fin d) Complex) : Real :=\n  sSup {r | ∃ U ∈ Matrix.unitaryGroup (Fin d) Complex,\n    r = maxCoherenceFixedBasis (fun x => star U * A x * U)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Phi$ has a finite Kraus representation $\\Phi(X)=\\sum_j K_j^\\dagger X K_j$ with $K_j\\in\\mathbb C^{d\\times e}$ and $\\sum_j K_j^\\dagger K_j=I_e$.",
+      "id": "cp-unital-map",
+      "lean_fragment": "def maxCoherenceIsCPUnitalDual {d e : Nat}\n    (Phi : Matrix (Fin d) (Fin d) Complex → Matrix (Fin e) (Fin e) Complex) : Prop :=\n  ∃ (k : Nat) (K : Fin k → Matrix (Fin d) (Fin e) Complex),\n    ∑ j, (K j)ᴴ * K j = 1 ∧ ∀ X, Phi X = ∑ j, (K j)ᴴ * X * K j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any completely positive unital map $\\Phi:M_d(\\mathbb C)\\to M_e(\\mathbb C)$, any $\\alpha\\in[0,1]$, and any probability vector $q=(q_x)_{x=1}^n$, define the fuzzified POVM by\n$$\nF(A)_x=\\alpha\\Phi(A_x)+(1-\\alpha)q_x I_e.\n$$",
+      "id": "fuzzification",
+      "lean_fragment": "    0 ≤ alpha → alpha ≤ 1 → (∀ x, 0 ≤ q x) → ∑ x, q x = 1 →\n    maxCoherenceOptimized (fun x => (alpha : Complex) • Phi (A x) +\n      (((1 - alpha) * q x : Real) : Complex) • (1 : Matrix (Fin e) (Fin e) Complex)) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such operation satisfy\n$$\nC_{D_\\infty}^{\\max}(F(A))\\le C_{D_\\infty}^{\\max}(A)?\n$$\nThe output dimension $e$ may differ from $d$, and the optimized coherence of $F(A)$ is computed with $\\mathcal I_{e,n}$ and $\\mathrm U(e)$.",
+      "id": "monotonicity-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d e n : Nat) (A : Fin n → Matrix (Fin d) (Fin d) Complex)\n    (Phi : Matrix (Fin d) (Fin d) Complex → Matrix (Fin e) (Fin e) Complex)\n    (alpha : Real) (q : Fin n → Real),\n    2 < n → maxCoherenceIsPOVM A → maxCoherenceIsCPUnitalDual Phi →\n    0 ≤ alpha → alpha ≤ 1 → (∀ x, 0 ≤ q x) → ∑ x, q x = 1 →\n    maxCoherenceOptimized (fun x => (alpha : Complex) • Phi (A x) +\n      (((1 - alpha) * q x : Real) : Complex) • (1 : Matrix (Fin e) (Fin e) Complex)) ≤\n      maxCoherenceOptimized A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f978b0ccf5c8be4a90536957301748c46177547",
+  "reading": {
+    "en": {
+      "contribution": "This registration fixes the spectral instance of the open non-dichotomic question. Lean expresses the nested optimization and allows finite completely positive unital preprocessing and mixing with a trivial measurement.",
+      "credit": "Kyunghyun Baek, Yonggi Jo, and Hyunchul Nha pose the question in Section III.C and Table I of arXiv:2607.05847v1. The cited TrureTuring declaration refutes the spectral instance with a dimension-changing identity ancilla.",
+      "motivation": "Maximal coherence optimizes measurement coherence over all reference bases. Its behavior under fuzzifying operations determines whether it serves as a sharpness monotone for the spectral distance.",
+      "statement": "Let $A=(A_x)_{x=1}^n$ be a positive operator-valued measure (POVM) on $\\mathbb C^d$ with $n>2$ outcomes. For a second POVM $B$ on the same space with the same outcomes, define\n$$\nD_\\infty(A,B)=\\frac12\\sum_{x=1}^n\\|A_x-B_x\\|_{\\mathrm{op}},\n\\qquad\nC_{D_\\infty}^{\\max}(A)=\\sup_{U\\in\\mathrm U(d)}\\ \\inf_{B\\in\\mathcal I_{d,n}}\nD_\\infty\\bigl((U^\\dagger A_xU)_{x=1}^n,B\\bigr).\n$$\nHere $\\mathcal I_{d,n}$ is the set of POVMs with $n$ outcomes whose effects are all diagonal in the fixed coordinate basis, and $\\|\\cdot\\|_{\\mathrm{op}}$ is the operator norm induced by the Euclidean vector norm.\n\nFor any completely positive unital map $\\Phi:M_d(\\mathbb C)\\to M_e(\\mathbb C)$, any $\\alpha\\in[0,1]$, and any probability vector $q=(q_x)_{x=1}^n$, define the fuzzified POVM by\n$$\nF(A)_x=\\alpha\\Phi(A_x)+(1-\\alpha)q_x I_e.\n$$\nDoes every such operation satisfy\n$$\nC_{D_\\infty}^{\\max}(F(A))\\le C_{D_\\infty}^{\\max}(A)?\n$$\nThe output dimension $e$ may differ from $d$, and the optimized coherence of $F(A)$ is computed with $\\mathcal I_{e,n}$ and $\\mathrm U(e)$.",
+      "title": "Baek–Jo–Nha question on monotonicity of spectral-distance maximal coherence"
+    },
+    "zh": {
+      "contribution": "本登记固定非二结果开放问题的谱范数距离实例。Lean 目标写出相干性的两层优化，允许任意有限维完全正保幺预处理以及与平凡测量混合。",
+      "credit": "Kyunghyun Baek、Yonggi Jo 与 Hyunchul Nha 在 arXiv:2607.05847v1 第 III.C 节和表 I 提出问题。所引 TrureTuring 固定声明用改变维度的单位辅助系统给出谱范数距离实例的否证。",
+      "motivation": "测量的最大相干性在所有参考基上优化。它在模糊化操作下是否不增，决定以谱范数距离定义的这个量能否充当测量锐度的单调量。",
+      "statement": "设 $A=(A_x)_{x=1}^n$ 是 $\\mathbb C^d$ 上有 $n>2$ 个结果的正算符值测度（POVM）。对同一空间上具有相同结果的另一 POVM $B$，定义\n$$\nD_\\infty(A,B)=\\frac12\\sum_{x=1}^n\\|A_x-B_x\\|_{\\mathrm{op}},\n\\qquad\nC_{D_\\infty}^{\\max}(A)=\\sup_{U\\in\\mathrm U(d)}\\ \\inf_{B\\in\\mathcal I_{d,n}}\nD_\\infty\\bigl((U^\\dagger A_xU)_{x=1}^n,B\\bigr).\n$$\n其中 $\\mathcal I_{d,n}$ 是所有 $n$ 结果且每个效应均在固定坐标基下为对角矩阵的 POVM，$\\|\\cdot\\|_{\\mathrm{op}}$ 是由欧几里得向量范数诱导的算符范数。\n\n任取完全正保幺映射 $\\Phi:M_d(\\mathbb C)\\to M_e(\\mathbb C)$、$\\alpha\\in[0,1]$ 以及概率向量 $q=(q_x)_{x=1}^n$，定义模糊化后的 POVM\n$$\nF(A)_x=\\alpha\\Phi(A_x)+(1-\\alpha)q_x I_e.\n$$\n是否每个这样的操作都满足\n$$\nC_{D_\\infty}^{\\max}(F(A))\\le C_{D_\\infty}^{\\max}(A)?\n$$\n输出维度 $e$ 可以不同于 $d$。计算 $F(A)$ 的最大相干性时，使用 $\\mathcal I_{e,n}$ 与 $\\mathrm U(e)$。",
+      "title": "Baek、Jo 与 Nha 关于测量最大相干性单调性的问题（谱范数距离）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052330-F5A3-BaekJoNhaSpectralMaximalCoherenceMonotonicity",
+  "review_scope": {
+    "boundary_cases": "With d = 0 and e positive the Kraus condition is impossible. With e = 0 the output has zero coherence and input coherence is nonnegative. Both mixing endpoints and zero coordinates of q are included.",
+    "correspondence": {
+      "conclusion": "The target asserts that the optimized spectral-distance coherence of the fuzzified output is less than or equal to that of the input.",
+      "correspondence": "Fin n indexes the common outcomes, while Fin d and Fin e supply separate dimensions. The finite Kraus equations express the stated maps. Compactness and continuity identify the infimum and supremum with the paper’s extrema.",
+      "definitions": "The target uses the diagonal POVM class of Eq. (2), fixed-basis minimum of Eq. (4), common-unitary maximum of Eq. (15), and spectral distance of Eq. (32).",
+      "hypotheses": "The input has normalized positive semidefinite effects and more than two outcomes. Equation (12) permits a completely positive unital map between different dimensions, a closed-interval weight, and a probability vector.",
+      "reviewer": "site-review-uR7Lw1UFSCxXVh94VQmG8I4UyET0AfZKUeRaSbsYrPw",
+      "scope": "Corollary 4 treats dichotomic measurements, and Theorem 5 and Corollary 6 give mixed-unitary and suitably covariant channel results. The registration takes the general-operation row with the Schatten infinity distance.",
+      "source_statement": "Section III.C and Table I ask whether maximal coherence is nonincreasing under general fuzzifying operations for non-dichotomic POVMs. This registration fixes the spectral endpoint of Eq. (32)."
+    },
+    "dependencies": "The target imports Mathlib for the Euclidean matrix operator norm, positive semidefiniteness, diagonality, unitaries, finite sums and real extrema. The solution separately imports the pinned TrureTuring refutation.",
+    "domains": "The published manuscript uses positive finite complex Hilbert-space dimensions. Lean independently quantifies d and e in Nat and imposes 2 < n on the shared outcome count.",
+    "nonvacuity": "The identity channel, a trivial POVM and the uniform distribution give admissible inputs. Trivial diagonal competitors and the identity unitary populate the optimization sets.",
+    "preparer": "site-publication-2f978b0ccf5c8be4a90536957301748c46177547",
+    "reviewer": "site-review-uR7Lw1UFSCxXVh94VQmG8I4UyET0AfZKUeRaSbsYrPw",
+    "source_sha256": "7b09de52c1a92c3ec2af7d143d71efe7f8f9a6307fa60791b9315ae4fbe73d3b",
+    "target_digest": "4b1beccce5f27668d4cdd55b21244db97bbf7977eb4b8ca7a91a8c33cfd27b03"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kyunghyun Baek",
+      "Yonggi Jo",
+      "Hyunchul Nha"
+    ],
+    "locator": "arXiv:2607.05847v1. §III.C, pp. 6–7. Table I, p. 7, marks the non-dichotomic row for arbitrary fuzzifying operations as open. The closing paragraph of §III.C asks about general CP unital maps. The registered distance is the spectral instance of Eq. (32).",
+    "path": "README.md",
+    "prior_credit": "Baek, Jo, and Nha establish the dichotomic case and give positive results for restricted channel classes in §III.C. TrureTuring refutes the spectral-distance claim for arbitrary channels at the pinned result declaration using a four-outcome tetrahedral qubit POVM and a two-dimensional identity ancilla.",
+    "revision": "2f978b0ccf5c8be4a90536957301748c46177547",
+    "sha256": "7b09de52c1a92c3ec2af7d143d71efe7f8f9a6307fa60791b9315ae4fbe73d3b"
+  },
+  "source_digest": "7b09de52c1a92c3ec2af7d143d71efe7f8f9a6307fa60791b9315ae4fbe73d3b",
+  "sources": {
+    "README.md": {
+      "sha256": "7b09de52c1a92c3ec2af7d143d71efe7f8f9a6307fa60791b9315ae4fbe73d3b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix Matrix.Norms.L2Operator ComplexOrder\n\n/-- Each effect is positive semidefinite and the effects sum to the identity. -/\ndef maxCoherenceIsPOVM {n d : Nat}\n    (A : Fin n → Matrix (Fin d) (Fin d) Complex) : Prop :=\n  (∀ x, (A x).PosSemidef) ∧ ∑ x, A x = 1\n\n/-- Incoherent POVMs have diagonal effects in the coordinate basis. -/\ndef maxCoherenceIsIncoherent {n d : Nat}\n    (B : Fin n → Matrix (Fin d) (Fin d) Complex) : Prop :=\n  maxCoherenceIsPOVM B ∧ ∀ x, (B x).IsDiag\n\n/-- The distance uses the operator norm induced by the Euclidean vector norm. -/\nnoncomputable def maxCoherenceSpectralDistance {n d : Nat}\n    (A B : Fin n → Matrix (Fin d) (Fin d) Complex) : Real :=\n  (1 / 2) * ∑ x, ‖A x - B x‖\n\nnoncomputable def maxCoherenceFixedBasis {n d : Nat}\n    (A : Fin n → Matrix (Fin d) (Fin d) Complex) : Real :=\n  sInf {r | ∃ B, maxCoherenceIsIncoherent B ∧ r = maxCoherenceSpectralDistance A B}\n\nnoncomputable def maxCoherenceOptimized {n d : Nat}\n    (A : Fin n → Matrix (Fin d) (Fin d) Complex) : Real :=\n  sSup {r | ∃ U ∈ Matrix.unitaryGroup (Fin d) Complex,\n    r = maxCoherenceFixedBasis (fun x => star U * A x * U)}\n\n/-- Finite Kraus representation of a completely positive unital map. -/\ndef maxCoherenceIsCPUnitalDual {d e : Nat}\n    (Phi : Matrix (Fin d) (Fin d) Complex → Matrix (Fin e) (Fin e) Complex) : Prop :=\n  ∃ (k : Nat) (K : Fin k → Matrix (Fin d) (Fin e) Complex),\n    ∑ j, (K j)ᴴ * K j = 1 ∧ ∀ X, Phi X = ∑ j, (K j)ᴴ * X * K j\n\n/-- Spectral-distance maximal coherence is monotone under every fuzzifying operation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d e n : Nat) (A : Fin n → Matrix (Fin d) (Fin d) Complex)\n    (Phi : Matrix (Fin d) (Fin d) Complex → Matrix (Fin e) (Fin e) Complex)\n    (alpha : Real) (q : Fin n → Real),\n    2 < n → maxCoherenceIsPOVM A → maxCoherenceIsCPUnitalDual Phi →\n    0 ≤ alpha → alpha ≤ 1 → (∀ x, 0 ≤ q x) → ∑ x, q x = 1 →\n    maxCoherenceOptimized (fun x => (alpha : Complex) • Phi (A x) +\n      (((1 - alpha) * q x : Real) : Complex) • (1 : Matrix (Fin e) (Fin e) Complex)) ≤\n      maxCoherenceOptimized A\n",
+    "state": "preparing",
+    "target_digest": "4b1beccce5f27668d4cdd55b21244db97bbf7977eb4b8ca7a91a8c33cfd27b03"
+  },
+  "target_id": "proposition"
+}
