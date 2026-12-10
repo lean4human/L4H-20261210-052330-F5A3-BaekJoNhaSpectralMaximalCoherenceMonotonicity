@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If d = 0 and e is positive, unitality is impossible. If e = 0, output coherence is zero and input coherence is nonnegative.",
+      "clause": "input-domain",
+      "conclusion": "Every admissible tuple is asked to satisfy the same spectral maximal-coherence comparison after and before the operation.",
+      "definitions": "Fin n indexes the common outcomes. Fin d and Fin e index the square complex matrices before and after fuzzification.",
+      "dependencies": "Mathlib finite types and complex matrices encode the domains. The two calls to optimized coherence infer separate dimensions.",
+      "hypotheses": "The implication 2 < n captures the open row beyond the dichotomic case. The manuscript uses positive finite Hilbert-space dimensions.",
+      "nonvacuity": "Three effects equal to one third of the identity and the identity map give admissible inputs in every positive dimension.",
+      "quantifiers": "Lean universally quantifies the two dimensions, number of outcomes, measurement, map, mixing weight, and distribution.",
+      "scope_and_credit": "Corollary 4 addresses two outcomes. The target takes the open multi-outcome question in Table I and fixes the spectral distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One identity effect with zero effects at every other outcome is admissible for any outcome count greater than two.",
+      "clause": "povm",
+      "conclusion": "The inequality applies to all normalized positive operator-valued measurements, including measurements with zero effects.",
+      "definitions": "The first conjunct states matrix positive semidefiniteness. The second equates the sum of effects to the input identity.",
+      "dependencies": "Mathlib supplies Matrix.PosSemidef, the finite sum and the matrix identity. The diagonal comparison class reuses this predicate.",
+      "hypotheses": "The manuscript requires both effect positivity and normalization. The premise maxCoherenceIsPOVM A imposes both.",
+      "nonvacuity": "For every probability vector q, the effects q_x times the identity give a normalized positive measurement.",
+      "quantifiers": "The first conjunct ranges over every outcome, and the second sums over the same entire finite outcome type.",
+      "scope_and_credit": "Section II.A gives both POVM conditions and uses the additional projector condition to distinguish projection-valued measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An identity effect at one outcome and zero effects elsewhere provide a diagonal POVM in every dimension once n is positive.",
+      "clause": "diagonal-competitors",
+      "conclusion": "The inner infimum admits precisely the diagonal POVM class at the dimension of the measurement being evaluated.",
+      "definitions": "Incoherent POVMs satisfy the two POVM conditions and have diagonal effects in the fixed coordinate basis.",
+      "dependencies": "The definition combines maxCoherenceIsPOVM with Mathlib Matrix.IsDiag applied to each effect.",
+      "hypotheses": "The candidate B is normalized as a whole and each effect is independently checked for diagonality and positivity.",
+      "nonvacuity": "Every trivial measurement supplies a diagonal competitor. In particular the uniform distribution provides one for all n greater than two.",
+      "quantifiers": "Every effect of a candidate B is diagonal in the same reference basis. The dimension and outcome type agree with those of A.",
+      "scope_and_credit": "Section II.A and Eq. (2) give I(d,n). Separate evaluation at e uses the same definition with the output matrix size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical measurements have zero distance. All summands also vanish on the zero-dimensional matrix space.",
+      "clause": "spectral-distance",
+      "conclusion": "This real-valued distance is the quantity minimized over diagonal POVMs for each reference basis.",
+      "definitions": "The distance is half the real sum of the operator norms of the effect differences, using the Euclidean induced norm.",
+      "dependencies": "The Mathlib Matrix.Norms.L2Operator scope selects the Euclidean induced matrix operator norm.",
+      "hypotheses": "Equation (32) permits a Schatten parameter. The manuscript fixes p equal to infinity and uses the spectral norm.",
+      "nonvacuity": "For positive dimension, two distinct trivial POVMs have positive spectral distance whenever their distributions differ.",
+      "quantifiers": "The distance sums one term for each common outcome of two measurements on the same complex matrix space.",
+      "scope_and_credit": "Baek, Jo and Nha present the spectral endpoint as a faithful, jointly convex and CP-unital-contractive distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For every admitted n the comparison class remains populated in dimension zero, where all its distances are zero.",
+      "clause": "fixed-basis-infimum",
+      "conclusion": "The set of diagonal POVMs in finite dimension is compact and the distance is continuous in B, so the infimum attains the paper’s minimum.",
+      "definitions": "Lean takes the infimum of the real set of spectral distances realized by the allowed diagonal competitors.",
+      "dependencies": "The definition combines sInf, maxCoherenceIsIncoherent and maxCoherenceSpectralDistance.",
+      "hypotheses": "A trivial POVM supplies a value in the distance set. Spectral norms are nonnegative and give a lower bound of zero.",
+      "nonvacuity": "An identity effect at one outcome and zero effects elsewhere is an explicit admissible competitor.",
+      "quantifiers": "For each fixed rotated measurement the inner infimum ranges over all diagonal POVMs of the same dimension and outcome count.",
+      "scope_and_credit": "Equation (4) gives the fixed-basis minimum, which the frozen manuscript places inside the common-unitary optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary supplies a reference basis in every dimension, including the unique unitary in dimension zero.",
+      "clause": "common-unitary-supremum",
+      "conclusion": "The unitary group is compact, so the supremum attains the paper’s maximum, with the infimum inside the supremum.",
+      "definitions": "The effect star U * A x * U is the conjugated effect, evaluated through the fixed-basis coherence.",
+      "dependencies": "Matrix.unitaryGroup and conjugate transpose through star define the domain and action for sSup.",
+      "hypotheses": "The matrix is constrained to be unitary. The optimized distance is continuous in U because distances are continuous and uniformly Lipschitz in the rotated measurement.",
+      "nonvacuity": "A trivial diagonal competitor gives a finite bound uniform over U by norm invariance and the triangle inequality.",
+      "quantifiers": "The outer supremum ranges over the full unitary group, applying one common U simultaneously to every effect.",
+      "scope_and_credit": "Equations (1) and (15) give the authors’ basis-optimized coherence by optimizing one measurement over reference bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d is zero and e positive every K† K is zero, contradicting output unitality. When e is zero the output map is unique.",
+      "clause": "cp-unital-map",
+      "conclusion": "The map takes input effects to the output matrix algebra in the Heisenberg direction.",
+      "definitions": "The Kraus matrices have shape d by e. The products K† X K and the unitality sum are e by e matrices.",
+      "dependencies": "Mathlib complex matrices, conjugate transpose, products and finite summation express the Kraus equations directly.",
+      "hypotheses": "Finite-dimensional complex CP unital maps admit exactly the specified Kraus representation with a normalized Kraus sum.",
+      "nonvacuity": "One identity Kraus matrix witnesses the identity map in equal positive dimensions. The admissibility premise also allows unequal dimensions.",
+      "quantifiers": "The map is arbitrary subject to a finite Kraus family and a formula that holds for every input matrix X.",
+      "scope_and_credit": "Equation (12) gives the Heisenberg dual of arbitrary CPTP preprocessing. The manuscript uses its finite-dimensional Kraus form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Alpha equal to zero gives a trivial POVM. Alpha equal to one gives the CP unital map acting on the whole input measurement.",
+      "clause": "fuzzification",
+      "conclusion": "The output retains n outcomes and has dimension e. Its maximal coherence is the left side of the inequality.",
+      "definitions": "Each output is alpha times the processed effect plus (1 minus alpha) times q_x times the output identity.",
+      "dependencies": "Real coefficients are cast to Complex for scalar multiplication of the e by e matrices.",
+      "hypotheses": "Complete positivity preserves effect positivity. Unitality and the normalization of q preserve POVM completeness after mixing.",
+      "nonvacuity": "The uniform distribution is admissible for each admitted n, and pure preprocessing is an included endpoint.",
+      "quantifiers": "The same mixing weight and probability vector are used for every outcome. Both are universally quantified subject to the given constraints.",
+      "scope_and_credit": "Equation (12) allows dimension changes. The frozen expression retains the same mix and the same outcome set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper settles two outcomes. Lean admits zero dimensions, where vacuity or zero output coherence handles the additional cases.",
+      "clause": "monotonicity-direction",
+      "conclusion": "The proposed direction is output coherence at most input coherence. A single admissible strict increase yields a disproof.",
+      "definitions": "The same spectral-distance maximum is evaluated at the output in dimension e and the input in dimension d.",
+      "dependencies": "Lean compares real values with less-than-or-equal. The separate proof file imports the pinned refutation of the corresponding claim.",
+      "hypotheses": "The target requires more than two outcomes, a normalized PSD input, a CP unital map, a weight in the closed unit interval, and a probability vector.",
+      "nonvacuity": "The fixed TrureTuring witness uses d = 2, e = 4, n = 4 and alpha = 1, all within the published scope.",
+      "quantifiers": "The inequality is universal in the admissible measurement and fuzzifying operation, including independent input and output dimensions.",
+      "scope_and_credit": "Baek, Jo and Nha pose the question in Section III.C. TrureTuring supplies the later spectral-instance disproof at the pinned result declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5355fa088d14ca3f0af70f9372ed840f34c6e39afa180125aff798dbb9d7d100",
+  "repository": "lean4human/L4H-20261210-052330-F5A3-BaekJoNhaSpectralMaximalCoherenceMonotonicity",
+  "reviewer_operation": "site-review-uR7Lw1UFSCxXVh94VQmG8I4UyET0AfZKUeRaSbsYrPw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit anchors the outcome domain, POVM definition, diagonal competitors, spectral distance, fixed-basis minimum, common-unitary maximum, Kraus admissibility, fuzzifying operation and inequality to the frozen manuscript and Lean. Together these clauses describe the spectral instance of the question in Section III.C and Table I, with definitions in Eqs. (2), (4), (12), (15), and (32). The added zero-dimensional Lean cases are vacuous or satisfy the inequality. The fixed TrureTuring witness lies in the positive-dimensional published scope.",
+  "source_digest": "7b09de52c1a92c3ec2af7d143d71efe7f8f9a6307fa60791b9315ae4fbe73d3b",
+  "target_id": "proposition"
+}

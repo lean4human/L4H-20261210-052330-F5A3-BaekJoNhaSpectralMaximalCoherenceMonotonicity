@@ -24,6 +24,30 @@
           "value": "这条不等式检验以谱范数距离定义的最大相干性，能否在允许跨维度的预处理与平凡测量混合下充当测量锐度的单调量。"
         }
       },
+      "review": {
+        "boundary_cases": "With d = 0 and e positive the Kraus condition is impossible. With e = 0 the output has zero coherence and input coherence is nonnegative. Both mixing endpoints and zero coordinates of q are included.",
+        "correspondence": {
+          "conclusion": "The target asserts that the optimized spectral-distance coherence of the fuzzified output is less than or equal to that of the input.",
+          "correspondence": "Fin n indexes the common outcomes, while Fin d and Fin e supply separate dimensions. The finite Kraus equations express the stated maps. Compactness and continuity identify the infimum and supremum with the paper’s extrema.",
+          "definitions": "The target uses the diagonal POVM class of Eq. (2), fixed-basis minimum of Eq. (4), common-unitary maximum of Eq. (15), and spectral distance of Eq. (32).",
+          "hypotheses": "The input has normalized positive semidefinite effects and more than two outcomes. Equation (12) permits a completely positive unital map between different dimensions, a closed-interval weight, and a probability vector.",
+          "reviewer": "site-review-uR7Lw1UFSCxXVh94VQmG8I4UyET0AfZKUeRaSbsYrPw",
+          "scope": "Corollary 4 treats dichotomic measurements, and Theorem 5 and Corollary 6 give mixed-unitary and suitably covariant channel results. The registration takes the general-operation row with the Schatten infinity distance.",
+          "source_statement": "Section III.C and Table I ask whether maximal coherence is nonincreasing under general fuzzifying operations for non-dichotomic POVMs. This registration fixes the spectral endpoint of Eq. (32)."
+        },
+        "dependencies": "The target imports Mathlib for the Euclidean matrix operator norm, positive semidefiniteness, diagonality, unitaries, finite sums and real extrema. The solution separately imports the pinned TrureTuring refutation.",
+        "domains": "The published manuscript uses positive finite complex Hilbert-space dimensions. Lean independently quantifies d and e in Nat and imposes 2 < n on the shared outcome count.",
+        "evidence": {
+          "audit_sha256": "dad308d0b448505436959d4a85c53048b68006d4e687874049e50e6408a7a59c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5355fa088d14ca3f0af70f9372ed840f34c6e39afa180125aff798dbb9d7d100"
+        },
+        "nonvacuity": "The identity channel, a trivial POVM and the uniform distribution give admissible inputs. Trivial diagonal competitors and the identity unitary populate the optimization sets.",
+        "preparer": "site-publication-2f978b0ccf5c8be4a90536957301748c46177547",
+        "reviewer": "site-review-uR7Lw1UFSCxXVh94VQmG8I4UyET0AfZKUeRaSbsYrPw",
+        "source_sha256": "7b09de52c1a92c3ec2af7d143d71efe7f8f9a6307fa60791b9315ae4fbe73d3b",
+        "target_digest": "4b1beccce5f27668d4cdd55b21244db97bbf7977eb4b8ca7a91a8c33cfd27b03"
+      },
       "source": {
         "authors": [
           "Kyunghyun Baek",
@@ -36,7 +60,7 @@
         "revision": "2f978b0ccf5c8be4a90536957301748c46177547",
         "sha256": "7b09de52c1a92c3ec2af7d143d71efe7f8f9a6307fa60791b9315ae4fbe73d3b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4b1beccce5f27668d4cdd55b21244db97bbf7977eb4b8ca7a91a8c33cfd27b03"
     }
   }
